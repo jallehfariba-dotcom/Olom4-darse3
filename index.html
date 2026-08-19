@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>انرژی، نیاز هر روز ما - علوم چهارم دبستان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink: #ffd7e8; --pink-deep: #ff8fb8;
+    --lav: #e6dcff; --lav-deep: #c6aefc;
+    --mint: #d3f6e6; --mint-deep: #8fe3c0;
+    --butter: #fff3c2; --butter-deep: #ffd873;
+    --peach: #ffe0cf; --peach-deep: #ffb38a;
+    --sky: #dcefff; --sky-deep: #9fd0ff;
+    --rose: #ffe3ec; --rose-deep: #ffb3c9;
+    --plum: #5b3a63; --plum-soft: #8a6b91;
+    --cream: #fffaf3; --white: #ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0;padding:0; height:100%; overscroll-behavior:none;}
+  body{
+    font-family: 'Vazirmatn', sans-serif;
+    background:
+      radial-gradient(circle at 8% 12%, var(--pink) 0, transparent 40%),
+      radial-gradient(circle at 92% 18%, var(--lav) 0, transparent 42%),
+      radial-gradient(circle at 15% 90%, var(--mint) 0, transparent 40%),
+      radial-gradient(circle at 90% 88%, var(--butter) 0, transparent 42%),
+      var(--cream);
+    color: var(--plum);
+    height:100dvh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+
+  .deco{position:fixed; pointer-events:none; opacity:.5; z-index:0; user-select:none;}
+  .deco.d1{top:3%; left:4%; font-size:28px; animation: float 6s ease-in-out infinite;}
+  .deco.d2{top:6%; right:6%; font-size:22px; animation: float 7s ease-in-out infinite .5s;}
+  .deco.d3{bottom:14%; left:5%; font-size:24px; animation: float 8s ease-in-out infinite 1s;}
+  .deco.d4{bottom:16%; right:4%; font-size:20px; animation: float 5.5s ease-in-out infinite .3s;}
+  @keyframes float{ 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-10px) rotate(8deg);} }
+  @media (prefers-reduced-motion: reduce){ .deco{animation:none !important;} }
+
+  header{ text-align:center; padding: 16px 16px 8px; position:relative; z-index:2; flex: 0 0 auto; }
+  .kicker{
+    display:inline-block; background: var(--white); border: 2px dashed var(--pink-deep);
+    color: var(--pink-deep); font-weight:700; font-size: 11px; padding: 4px 13px;
+    border-radius: 999px; margin-bottom: 7px;
+  }
+  h1{ font-size: clamp(19px, 5.2vw, 26px); font-weight: 900; margin: 0 0 4px; color: var(--plum); }
+  .subtitle{ font-size: 12px; color: var(--plum-soft); font-weight: 600; }
+
+  .deck-wrap{ flex: 1 1 auto; min-height:0; position:relative; z-index:1; display:flex; align-items:center; }
+  .deck{
+    display:flex; height: 100%; width:100%; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width:none; padding: 4px 0;
+  }
+  .deck::-webkit-scrollbar{ display:none; }
+
+  .page{
+    flex: 0 0 100%; scroll-snap-align: center; display:flex; align-items:center;
+    justify-content:center; padding: 4px 18px; min-width:100%;
+  }
+
+  .card{
+    width:100%; max-width: 440px; background: var(--white); border-radius: 30px;
+    padding: 22px 20px 18px; box-shadow: 0 10px 0 rgba(0,0,0,0.04), 0 16px 34px rgba(150,100,160,0.14);
+    border: 3px solid transparent; text-align:center; max-height: 100%; overflow-y:auto;
+    position:relative;
+  }
+  .card[data-color="pink"]{ border-color: var(--pink-deep); }
+  .card[data-color="lav"]{ border-color: var(--lav-deep); }
+  .card[data-color="mint"]{ border-color: var(--mint-deep); }
+  .card[data-color="butter"]{ border-color: var(--butter-deep); }
+  .card[data-color="peach"]{ border-color: var(--peach-deep); }
+  .card[data-color="sky"]{ border-color: var(--sky-deep); }
+  .card[data-color="rose"]{ border-color: var(--rose-deep); }
+
+  .bow{
+    position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+    font-size: 26px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.08));
+  }
+
+  .card-badge{
+    display:inline-block; font-size: 11px; font-weight: 800; color: var(--plum-soft);
+    background: var(--cream); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; margin-top: 6px;
+  }
+
+  .card-icon{
+    width: 68px; height: 68px; border-radius:50%; margin: 0 auto 12px;
+    display:flex; align-items:center; justify-content:center; font-size: 32px;
+  }
+  .card[data-color="pink"] .card-icon{ background: var(--pink); }
+  .card[data-color="lav"] .card-icon{ background: var(--lav); }
+  .card[data-color="mint"] .card-icon{ background: var(--mint); }
+  .card[data-color="butter"] .card-icon{ background: var(--butter); }
+  .card[data-color="peach"] .card-icon{ background: var(--peach); }
+  .card[data-color="sky"] .card-icon{ background: var(--sky); }
+  .card[data-color="rose"] .card-icon{ background: var(--rose); }
+
+  .card-title{ font-size: 19px; font-weight: 900; color: var(--plum); margin-bottom: 3px; }
+  .card-sub{ font-size: 12px; font-weight:600; color: var(--plum-soft); margin-bottom: 13px; }
+  .card-text{ font-size: 13.5px; line-height: 1.95; color: var(--plum); text-align:right; }
+  .card-text.center{ text-align:center; }
+  .card-text b{ color: var(--pink-deep); }
+
+  .divider{ border: none; border-top: 2px dashed rgba(90,58,99,0.18); margin: 13px 0; }
+
+  .mini-row{
+    display:flex; align-items:center; gap:10px; text-align: right;
+    background: var(--cream); border-radius: 14px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; line-height: 1.8;
+  }
+  .mini-row .em{ font-size: 20px; flex:0 0 auto; }
+  .mini-row b{ color: var(--pink-deep); }
+
+  .note-box{
+    margin-top: 12px; background: linear-gradient(120deg, var(--mint), var(--sky));
+    border-radius: 14px; padding: 10px 13px; font-size: 12.5px; line-height: 1.85; font-weight:600; text-align:right;
+  }
+  .note-box b{ color: #2f6b52; }
+
+  .list-mini{ text-align:right; font-size: 13.5px; line-height: 2.2; }
+  .list-mini .em{ margin-left:7px; }
+
+  .table-wrap{ margin-top: 8px; }
+  .trow{
+    display:flex; align-items:center; gap:8px; background: var(--cream);
+    border-radius: 12px; padding: 8px 10px; margin-bottom: 7px; font-size: 12px; line-height: 1.7; text-align:right;
+  }
+  .trow .arrow-badge{
+    flex: 0 0 auto; background: var(--pink); color: var(--plum); font-weight:800;
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space:nowrap;
+  }
+  .trow .device{ flex:1 1 auto; }
+
+  footer{
+    flex: 0 0 auto; padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 12px);
+    display:flex; align-items:center; justify-content:center; gap: 16px; position:relative; z-index:2;
+  }
+  .nav-btn{
+    width: 42px; height:42px; border-radius:50%; border: 2.5px solid var(--pink-deep); background: var(--white);
+    color: var(--pink-deep); font-size: 19px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex:0 0 auto; transition: transform .15s ease, opacity .15s ease;
+  }
+  .nav-btn:active{ transform: scale(0.9); }
+  .nav-btn:disabled{ opacity: .3; }
+  .nav-btn:focus-visible{ outline:3px solid var(--plum); outline-offset:2px; }
+
+  .dots{ display:flex; gap:5px; flex-wrap:wrap; justify-content:center; max-width: 220px; }
+  .dot{
+    width: 7px; height:7px; border-radius:50%; background: var(--lav-deep); opacity:.4;
+    transition: all .25s ease; cursor:pointer;
+  }
+  .dot.active{ opacity:1; width:18px; border-radius: 4px; background: var(--pink-deep); }
+
+  /* Laptop / wide-screen tuning */
+  @media (min-width: 900px){
+    body{ padding: 0 6vw; }
+    header{ padding: 34px 16px 14px; }
+    .kicker{ font-size: 13px; padding: 6px 18px; }
+    h1{ font-size: 34px; }
+    .subtitle{ font-size: 14.5px; }
+
+    .page{ padding: 10px 40px; }
+    .card{
+      max-width: 620px;
+      padding: 40px 44px 34px;
+      border-radius: 40px;
+    }
+    .bow{ font-size: 34px; top: -20px; }
+    .card-badge{ font-size: 13px; padding: 6px 16px; margin-bottom: 18px; }
+    .card-icon{ width: 92px; height:92px; font-size: 44px; margin-bottom: 18px; }
+    .card-title{ font-size: 27px; margin-bottom: 6px; }
+    .card-sub{ font-size: 14.5px; margin-bottom: 20px; }
+    .card-text{ font-size: 16.5px; line-height: 2.05; }
+    .mini-row{ padding: 13px 18px; margin-top: 12px; font-size: 15px; gap: 14px; }
+    .mini-row .em{ font-size: 26px; }
+    .note-box{ padding: 14px 18px; font-size: 15px; margin-top: 16px; }
+    .list-mini{ font-size: 16.5px; line-height: 2.5; }
+    .trow{ padding: 11px 14px; font-size: 14px; gap: 12px; }
+    .trow .arrow-badge{ font-size: 12.5px; padding: 4px 10px; }
+
+    .deco.d1{ font-size: 40px; }
+    .deco.d2{ font-size: 32px; }
+    .deco.d3{ font-size: 34px; }
+    .deco.d4{ font-size: 30px; }
+
+    footer{ padding: 14px 16px 30px; gap: 24px; }
+    .nav-btn{ width: 52px; height:52px; font-size: 24px; }
+    .dots{ max-width: 320px; gap: 7px; }
+    .dot{ width: 9px; height:9px; }
+    .dot.active{ width: 24px; }
+  }
+
+  @media (min-width: 1280px){
+    .card{ max-width: 680px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="deco d1">🎀</div>
+  <div class="deco d2">✨</div>
+  <div class="deco d3">⚡</div>
+  <div class="deco d4">🌟</div>
+
+  <header>
+    <div class="kicker">علوم چهارم دبستان · درس ۳</div>
+    <h1>انرژی، نیاز هر روز ما ⚡</h1>
+    <div class="subtitle">صفحه‌ها رو ورق بزن و انواع انرژی رو کشف کن 👉</div>
+  </header>
+
+  <div class="deck-wrap">
+    <div class="deck" id="deck">
+
+      <!-- 1: intro -->
+      <div class="page"><div class="card" data-color="pink">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۱ از ۹</div>
+        <div class="card-icon">🌈</div>
+        <div class="card-title">انرژی چیست؟</div>
+        <div class="card-sub">همراه همیشگی هر کاری که می‌کنیم</div>
+        <div class="card-text center">
+          همه‌ی ما روزانه کارهای گوناگونی انجام می‌دهیم؛ درس خواندن، ورزش کردن، ماهی‌گیری، کاشت و برداشت محصول. برای انجام این کارها و کارهای دیگر به <b>انرژی</b> نیاز داریم. وسایلی مانند اتو، بخاری، جاروبرقی و آسانسور هم برای کار کردن، انرژی مصرف می‌کنند 🔌
+        </div>
+      </div></div>
+
+      <!-- 2: 5 types list -->
+      <div class="page"><div class="card" data-color="lav">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۲ از ۹</div>
+        <div class="card-icon">📋</div>
+        <div class="card-title">۵ صورت انرژی</div>
+        <div class="card-sub">انرژی در دنیا به ۵ شکل وجود دارد</div>
+        <div class="list-mini">
+          <div><span class="em">🏃</span>انرژی حرکتی</div>
+          <div><span class="em">🔥</span>انرژی گرمایی</div>
+          <div><span class="em">☀️</span>انرژی نورانی</div>
+          <div><span class="em">🔊</span>انرژی صوتی</div>
+          <div><span class="em">🔌</span>انرژی الکتریکی</div>
+        </div>
+      </div></div>
+
+      <!-- 3: motion -->
+      <div class="page"><div class="card" data-color="mint">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۳ از ۹</div>
+        <div class="card-icon">🏃‍♀️</div>
+        <div class="card-title">انرژی حرکتی</div>
+        <div class="card-sub">وقتی چیزی در حال حرکت است</div>
+        <div class="card-text">
+          همه‌ی اجسامی که حرکت می‌کنند، انرژی حرکتی دارند. مانند: باد و آب جاری (آب جاری می‌تواند برخی سنگ‌ها را جابه‌جا کند) 🌬️💧
+        </div>
+      </div></div>
+
+      <!-- 4: heat -->
+      <div class="page"><div class="card" data-color="peach">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۴ از ۹</div>
+        <div class="card-icon">🔥</div>
+        <div class="card-title">انرژی گرمایی</div>
+        <div class="card-sub">گرمای همه‌ی چیزهای داغ</div>
+        <div class="card-text">
+          همه‌ی چیزهای گرم، انرژی گرمایی دارند. مانند اتو و هوای گرم ☀️
+        </div>
+        <div class="note-box">
+          🌟 <b>نکته:</b> نفت، بنزین، گازوئیل و گاز شهری از انواع سوخت‌ها هستند. این مواد میسوزند و انرژی گرمایی تولید می‌کنند. سپس این انرژی گرمایی به انرژی حرکتی تبدیل می‌شود و وسیله‌ی نقلیه حرکت می‌کند 🚗
+        </div>
+      </div></div>
+
+      <!-- 5: light -->
+      <div class="page"><div class="card" data-color="sky">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۵ از ۹</div>
+        <div class="card-icon">☀️</div>
+        <div class="card-title">انرژی نورانی</div>
+        <div class="card-sub">نوری که از چشمه‌های نور می‌تابد</div>
+        <div class="card-text center">
+          نوری که از چشمه‌های نور می‌تابد، انرژی نورانی دارد. مثال: خورشید، لامپ روشن، شمع روشن و ..... ✨
+        </div>
+      </div></div>
+
+      <!-- 6: sound -->
+      <div class="page"><div class="card" data-color="rose">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۶ از ۹</div>
+        <div class="card-icon">🔊</div>
+        <div class="card-title">انرژی صوتی</div>
+        <div class="card-sub">به انرژی صدا می‌گویند</div>
+        <div class="card-text center">
+          به انرژی صدا، انرژی صوتی می‌گویند. مثال: صدای هواپیما، حرف زدن و ..... ✈️🗣️
+        </div>
+      </div></div>
+
+      <!-- 7: electric -->
+      <div class="page"><div class="card" data-color="butter">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۷ از ۹</div>
+        <div class="card-icon">🔌</div>
+        <div class="card-title">انرژی الکتریکی</div>
+        <div class="card-sub">انرژی‌ای که وسایل برقی را روشن می‌کند</div>
+        <div class="card-text center">
+          به انرژی‌ای که باعث کار کردن وسایل برقی می‌شود، انرژی الکتریکی می‌گویند. مانند: اتو، لامپ 💡
+        </div>
+      </div></div>
+
+      <!-- 8: transformation intro -->
+      <div class="page"><div class="card" data-color="lav">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۸ از ۹</div>
+        <div class="card-icon">🔄</div>
+        <div class="card-title">تبدیل انرژی</div>
+        <div class="card-sub">انرژی از شکلی به شکل دیگر می‌رود</div>
+        <div class="card-text center">
+          انرژی همیشه به یک صورت نمی‌ماند و از یک شکل به شکلی دیگر تبدیل می‌شود. (مثل تغییر لباس می‌دهد!) 👗➡️👚
+        </div>
+      </div></div>
+
+      <!-- 9: table -->
+      <div class="page"><div class="card" data-color="mint">
+        <div class="bow">🎀</div>
+        <div class="card-badge">۹ از ۹</div>
+        <div class="card-icon">📊</div>
+        <div class="card-title">جدول تبدیل انرژی</div>
+        <div class="card-sub">تبدیل ← وسیله</div>
+        <div class="table-wrap">
+          <div class="trow"><span class="arrow-badge">الکتریکی ← گرمایی</span><span class="device">اتو، بخاری برقی، لامپ</span></div>
+          <div class="trow"><span class="arrow-badge">الکتریکی ← حرکتی</span><span class="device">پنکه، مخلوط‌کن، هم‌زن برقی</span></div>
+          <div class="trow"><span class="arrow-badge">گرمایی ← حرکتی</span><span class="device">حرکت مارپیچ کاغذی روی شوفاژ یا بخاری</span></div>
+          <div class="trow"><span class="arrow-badge">حرکتی ← گرمایی</span><span class="device">مالیدن کف دو دست به هم</span></div>
+          <div class="trow"><span class="arrow-badge">حرکتی ← الکتریکی</span><span class="device">توربین بادی، توربین آبی (نیروگاه برق)</span></div>
+          <div class="trow"><span class="arrow-badge">صوتی ← حرکتی</span><span class="device">لرزیدن شیشه‌ی پنجره در اثر عبور هواپیما و خودرو</span></div>
+          <div class="trow"><span class="arrow-badge">گرمایی ← حرکتی</span><span class="device">سوخت خودروها</span></div>
+        </div>
+      </div></div>
+
+    </div>
+  </div>
+
+  <footer>
+    <button class="nav-btn" id="prevBtn" aria-label="صفحه قبل">›</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn" aria-label="صفحه بعد">‹</button>
+  </footer>
+
+<script>
+  const deck = document.getElementById('deck');
+  const pages = Array.from(deck.querySelectorAll('.page'));
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const total = pages.length;
+  let current = 0;
+
+  pages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function goTo(i){
+    current = Math.max(0, Math.min(total - 1, i));
+    pages[current].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    updateUI();
+  }
+
+  function updateUI(){
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+
+  let scrollTimeout;
+  deck.addEventListener('scroll', () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      let closestIdx = 0;
+      let closestDist = Infinity;
+      pages.forEach((p, i) => {
+        const rect = p.getBoundingClientRect();
+        const deckRect = deck.getBoundingClientRect();
+        const dist = Math.abs((rect.left + rect.width/2) - (deckRect.left + deckRect.width/2));
+        if(dist < closestDist){ closestDist = dist; closestIdx = i; }
+      });
+      current = closestIdx;
+      updateUI();
+    }, 100);
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowLeft') goTo(current + 1);
+    if(e.key === 'ArrowRight') goTo(current - 1);
+  });
+
+  // Mouse drag support for laptop/desktop (trackpad + mouse)
+  let isDown = false, startX = 0, startScroll = 0, dragged = false;
+  deck.addEventListener('mousedown', (e) => {
+    isDown = true; dragged = false;
+    startX = e.pageX; startScroll = deck.scrollLeft;
+    deck.style.scrollSnapType = 'none';
+  });
+  window.addEventListener('mouseup', () => {
+    if(!isDown) return;
+    isDown = false;
+    deck.style.scrollSnapType = 'x mandatory';
+    if(dragged){ goTo(current); }
+  });
+  window.addEventListener('mousemove', (e) => {
+    if(!isDown) return;
+    const dx = e.pageX - startX;
+    if(Math.abs(dx) > 4) dragged = true;
+    deck.scrollLeft = startScroll - dx;
+  });
+  // trackpad horizontal wheel already scrolls naturally; also allow vertical wheel to page through
+  deck.addEventListener('wheel', (e) => {
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX) && Math.abs(e.deltaY) > 12){
+      e.preventDefault();
+      if(e.deltaY > 0) goTo(current + 1); else goTo(current - 1);
+    }
+  }, { passive: false });
+
+  updateUI();
+</script>
+
+</body>
+</html>
